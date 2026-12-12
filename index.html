@@ -300,6 +300,7 @@
   .load-more-btn:hover {
     background: #111827;
   }
+
   /* --- PRACTICE & EXAM SHARED --- */
   .panel-box {
     max-width: 780px;
@@ -473,6 +474,7 @@
     flex-wrap: wrap;
     justify-content: center;
   }
+
   /* ===== NÚT LOA / PHÁT ÂM ===== */
   .btn-speak {
     background: #fff;
@@ -723,7 +725,7 @@
 
     <div class="stats-bar">
       <div id="stats">Đang tải từ vựng...</div>
-      <div id="sourceInfo">Nguồn: zh-daily.json</div>
+      <div id="sourceInfo">Nguồn: manifest.json</div>
     </div>
 
     <div id="results" class="grid"></div>
@@ -732,6 +734,7 @@
       <button id="loadMoreBtn" class="load-more-btn">Xem thêm từ vựng</button>
     </div>
   </section>
+
   <!-- VIEW 2: ÔN LUYỆN -->
   <section id="view-practice" class="view-panel">
     <div class="panel-box">
@@ -840,7 +843,7 @@ const CN_CATEGORY_LABELS = {
   health_social: "健康社交"
 };
 
-const DATA_FILES = [
+const FALLBACK_DATA_FILES = [
   "zh-daily.json",
   "zh-daily-1.json",
   "zh-daily-2.json",
@@ -871,44 +874,94 @@ let examAnswersLog = [];
 let currentQuestionAnswered = false;
 
 /* ===== PHÁT ÂM TIẾNG TRUNG (WEB SPEECH API) ===== */
-let synthesis = window.speechSynthesis;
+let synthesis = window.speechSynthesis || null;
 let currentUtterance = null;
+let cachedChineseVoice = null;
 
 function getChineseVoice() {
-  const voices = synthesis.getVoices();
-  return voices.find(v => v.lang.startsWith('zh')) || null;
+  if (!synthesis) return null;
+  const voices = synthesis.getVoices() || [];
+  if (!voices.length) return cachedChineseVoice;
+  const exactZhCN = voices.find(v => /^zh[-_]CN$/i.test(v.lang));
+  if (exactZhCN) {
+    cachedChineseVoice = exactZhCN;
+    return cachedChineseVoice;
+  }
+  const anyZh = voices.find(v => /^zh/i.test(v.lang) || /chinese|mandarin|普通话|中文/i.test(v.name));
+  if (anyZh) {
+    cachedChineseVoice = anyZh;
+    return cachedChineseVoice;
+  }
+  return cachedChineseVoice;
+}
+
+function hasChineseVoiceSupport() {
+  if (!synthesis) return false;
+  if (getChineseVoice()) return true;
+  // Nhiều thiết bị/trình duyệt vẫn cho phép gọi SpeechSynthesis với lang = 'zh-CN' dù getVoices() chưa liệt kê rõ
+  return true;
 }
 
 function speakChinese(text, btnEl = null) {
-  if (!text || !synthesis) return;
+  const cleanText = String(text || "").trim();
+  if (!cleanText) return;
+  if (!synthesis || typeof SpeechSynthesisUtterance === "undefined") {
+    showNoChineseVoiceToast();
+    return;
+  }
+  if (!hasChineseVoiceSupport()) {
+    showNoChineseVoiceToast();
+    return;
+  }
+
   synthesis.cancel();
   currentUtterance = null;
-  const utterance = new SpeechSynthesisUtterance(String(text));
+  document.querySelectorAll('.btn-speak.speaking').forEach(b => b.classList.remove('speaking'));
+
+  const utterance = new SpeechSynthesisUtterance(cleanText);
   utterance.lang = 'zh-CN';
   utterance.rate = 0.9;
   utterance.pitch = 1.0;
+
   const cnVoice = getChineseVoice();
   if (cnVoice) {
     utterance.voice = cnVoice;
   }
+
+  const clearSpeakingState = () => {
+    if (btnEl) btnEl.classList.remove('speaking');
+    if (currentUtterance === utterance) {
+      currentUtterance = null;
+    }
+  };
+
   if (btnEl) {
     btnEl.classList.add('speaking');
-    utterance.onend = () => {
-      btnEl.classList.remove('speaking');
-      currentUtterance = null;
-    };
-    utterance.onerror = () => {
-      btnEl.classList.remove('speaking');
-      currentUtterance = null;
-    };
   }
+  utterance.onend = clearSpeakingState;
+  utterance.onerror = (event) => {
+    clearSpeakingState();
+    if (event && (event.error === 'language-unavailable' || event.error === 'voice-unavailable')) {
+      showNoChineseVoiceToast();
+    }
+  };
+
   currentUtterance = utterance;
-  synthesis.speak(utterance);
+  try {
+    synthesis.speak(utterance);
+  } catch (err) {
+    clearSpeakingState();
+    showNoChineseVoiceToast();
+  }
 }
 
 function stopSpeaking() {
-  if (synthesis) synthesis.cancel();
-  if (currentUtterance) currentUtterance = null;
+  if (synthesis) {
+    try {
+      synthesis.cancel();
+    } catch (e) {}
+  }
+  currentUtterance = null;
   document.querySelectorAll('.btn-speak.speaking').forEach(b => b.classList.remove('speaking'));
 }
 
@@ -921,11 +974,12 @@ function showNoChineseVoiceToast() {
     toast.classList.remove("show");
   }, 3000);
 }
+
 function normalizeText(str) {
   return String(str || "")
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/đ/g, "d")
     .trim();
 }
@@ -956,6 +1010,46 @@ function getWordKey(item) {
 function getWordsByCategory(cat) {
   if (!cat || cat === "all") return words;
   return words.filter(w => w.category === cat);
+}
+
+
+function cleanDisplayMeaning(rawMeaning, hanzi = "") {
+  let text = String(rawMeaning || "").trim();
+  if (!text) return "";
+  // Bỏ đuôi "(từ vựng đời sống)" hoặc tương tự
+  text = text.replace(/\s*\([^)]*từ vựng[^)]*\)\s*/gi, " ").trim();
+  // Nếu có dạng "Nhỏ / vật — thuyền / tàu thủy", ưu tiên phần sau dấu "—" cho gọn nghĩa chính,
+  // và nếu chữ Hán bắt đầu bằng "小" và nghĩa sau "—" là danh từ đơn/cụm thì đảo thành "<nghĩa> nhỏ" khi phù hợp
+  if (text.includes("—")) {
+    const parts = text.split("—").map(p => p.trim()).filter(Boolean);
+    if (parts.length >= 2) {
+      const prefix = parts[0];
+      const body = parts.slice(1).join(" — ");
+      if (/^nhỏ\s*\/\s*vật$/i.test(prefix)) {
+        const firstSense = body.split("/")[0].trim();
+        if (firstSense && !/^nhỏ\b/i.test(firstSense) && !/\bnhỏ$/i.test(firstSense)) {
+          return `${firstSense} nhỏ`;
+        }
+      }
+      text = body;
+    }
+  }
+  return text.replace(/\s{2,}/g, " ").trim();
+}
+
+function cleanDisplayExampleMeaning(rawExMeaning, hanzi = "", cleanMeaningText = "") {
+  let text = String(rawExMeaning || "").trim();
+  if (!text) return "";
+  // Xóa cụm lồng "(... (từ vựng đời sống)))" ở cuối câu ví dụ khuôn mẫu
+  text = text.replace(/\s*\([^()]*\([^()]*từ vựng[^()]*\)[^()]*\)\s*\.?$/gi, "").trim();
+  text = text.replace(/\s*\([^)]*từ vựng[^)]*\)\s*\.?$/gi, "").trim();
+  if (hanzi && cleanMeaningText) {
+    text = text.replace(
+      new RegExp(`“${hanzi.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}”\\s*\\([^)]*\\)`, "g"),
+      `“${hanzi}” (${cleanMeaningText})`
+    );
+  }
+  return text;
 }
 
 function cleanExamMeaning(rawMeaning) {
@@ -1011,7 +1105,9 @@ function getFilteredWords() {
     return hay.includes(keyword);
   });
 }
+
 function renderDict(resetLimit = false) {
+  stopSpeaking();
   if (resetLimit) {
     visibleLimit = PAGE_SIZE;
   }
@@ -1067,11 +1163,6 @@ function renderDict(resetLimit = false) {
     speakBtn.innerHTML = "🔊";
     speakBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      const cnVoice = getChineseVoice();
-      if (!cnVoice) {
-        showNoChineseVoiceToast();
-        return;
-      }
       speakChinese(item.hanzi || "", speakBtn);
     });
     const cardSpeakWrap = document.createElement("div");
@@ -1079,9 +1170,10 @@ function renderDict(resetLimit = false) {
     cardSpeakWrap.appendChild(speakBtn);
     header.append(wordGroup, badge);
     header.appendChild(cardSpeakWrap);
+    const displayMeaning = cleanDisplayMeaning(item.meaning, item.hanzi);
     const meaningEl = document.createElement("div");
     meaningEl.className = "meaning";
-    meaningEl.textContent = item.meaning || "";
+    meaningEl.textContent = displayMeaning;
     card.append(header, meaningEl);
     if (item.example) {
       const exBox = document.createElement("div");
@@ -1092,7 +1184,7 @@ function renderDict(resetLimit = false) {
       const exPinyin = document.createElement("div");
       exPinyin.textContent = item.examplePinyin || "";
       const exMeaning = document.createElement("div");
-      exMeaning.textContent = item.exampleMeaning || "";
+      exMeaning.textContent = cleanDisplayExampleMeaning(item.exampleMeaning, item.hanzi, displayMeaning);
       exBox.append(exHanzi, exPinyin, exMeaning);
       card.appendChild(exBox);
     }
@@ -1107,6 +1199,7 @@ function updatePracticeCounters() {
 }
 
 function setupPractice(shouldShuffle = false) {
+  stopSpeaking();
   const cat = document.getElementById("practiceCat").value;
   const list = getWordsByCategory(cat);
   practicePool = shouldShuffle ? shuffleArray(list) : [...list];
@@ -1124,6 +1217,8 @@ function renderPracticeCard() {
   }
   const item = practicePool[practiceIndex % practicePool.length];
   const catName = CATEGORY_LABELS[item.category] || "Đời sống";
+  const displayMeaning = cleanDisplayMeaning(item.meaning, item.hanzi);
+  const displayExMeaning = cleanDisplayExampleMeaning(item.exampleMeaning, item.hanzi, displayMeaning);
   box.innerHTML = `
     <span class="fc-cat">${catName} • Thẻ ${(practiceIndex % practicePool.length) + 1}/${practicePool.length}</span>
     <div class="fc-hanzi">${item.hanzi || ""}</div>
@@ -1131,13 +1226,13 @@ function renderPracticeCard() {
       revealAnswer
         ? `
           <div class="fc-pinyin">${item.pinyin || ""}</div>
-          <div class="fc-meaning">${item.meaning || ""}</div>
+          <div class="fc-meaning">${displayMeaning}</div>
           ${
             item.example
               ? `<div class="fc-example">
                   <div><strong>${item.example}</strong></div>
                   <div>${item.examplePinyin || ""}</div>
-                  <div>${item.exampleMeaning || ""}</div>
+                  <div>${displayExMeaning}</div>
                 </div>`
               : ""
           }
@@ -1149,21 +1244,18 @@ function renderPracticeCard() {
   const speakBtn = box.querySelector("#practiceSpeakBtn");
   speakBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    const cnVoice = getChineseVoice();
-    if (!cnVoice) {
-      showNoChineseVoiceToast();
-      return;
-    }
     speakChinese(item.hanzi || "", speakBtn);
   });
 }
 
 function nextPracticeCard() {
+  stopSpeaking();
   if (!practicePool.length) return;
   practiceIndex = (practiceIndex + 1) % practicePool.length;
   revealAnswer = false;
   renderPracticeCard();
 }
+
 function buildExamQuestions(sourceList, count) {
   const validSource = sourceList.filter(isValidExamItem);
   const validAll = words.filter(isValidExamItem);
@@ -1209,6 +1301,7 @@ function updateLiveScore(totalQuestions = 0) {
 }
 
 function startExam() {
+  stopSpeaking();
   const cat = document.getElementById("examCat").value;
   const count = parseInt(document.getElementById("examCount").value, 10) || 20;
   const pool = getWordsByCategory(cat);
@@ -1227,6 +1320,7 @@ function startExam() {
 }
 
 function renderExamQuestion() {
+  stopSpeaking();
   const area = document.getElementById("examArea");
   if (examIndex >= examQuestions.length) {
     renderExamSummary();
@@ -1270,23 +1364,18 @@ function renderExamQuestion() {
   const speakPromptBtn = document.getElementById("examSpeakPromptBtn");
   speakPromptBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    const cnVoice = getChineseVoice();
-    if (!cnVoice) {
-      showNoChineseVoiceToast();
+    // Chỉ đọc tiếng Trung khi đề bài là chữ Hán để tránh lộ đáp án ở dạng nhìn nghĩa chọn từ
+    if (!isHanziPrompt) {
+      showToast("Câu hỏi dạng nhìn nghĩa chọn từ — hãy chọn đáp án trước.");
       return;
     }
-    speakChinese(promptMain, speakPromptBtn);
+    speakChinese(q.target.hanzi || "", speakPromptBtn);
   });
   const speakPinyinBtn = document.getElementById("examSpeakPinyinBtn");
   if (speakPinyinBtn) {
     speakPinyinBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      const cnVoice = getChineseVoice();
-      if (!cnVoice) {
-        showNoChineseVoiceToast();
-        return;
-      }
-      speakChinese(`${q.target.hanzi} ${q.target.pinyin || ""}`, speakPinyinBtn);
+      speakChinese(q.target.hanzi || "", speakPinyinBtn);
     });
   }
   document.getElementById("nextExamBtn").addEventListener("click", () => {
@@ -1294,6 +1383,7 @@ function renderExamQuestion() {
     renderExamQuestion();
   });
 }
+
 function handleSelectAnswer(chosenOpt, clickedBtn) {
   if (currentQuestionAnswered) return;
   currentQuestionAnswered = true;
@@ -1325,6 +1415,7 @@ function handleSelectAnswer(chosenOpt, clickedBtn) {
 }
 
 function renderExamSummary() {
+  stopSpeaking();
   const total = examQuestions.length;
   const finalScore = ((examCorrectCount / total) * 10).toFixed(1);
   const pct = Math.round((examCorrectCount / total) * 100);
@@ -1354,6 +1445,7 @@ function renderExamSummary() {
   `;
   document.getElementById("retryExamBtn").addEventListener("click", startExam);
 }
+
 document.querySelectorAll(".filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -1409,24 +1501,68 @@ document.getElementById("resetPracticeBtn").addEventListener("click", () => {
 
 document.getElementById("startExamBtn").addEventListener("click", startExam);
 
+async function resolveDataFiles() {
+  try {
+    const manifestRes = await fetch(`manifest.json?t=${Date.now()}`, { cache: "no-store" });
+    if (manifestRes.ok) {
+      const manifestData = await manifestRes.json();
+      const list = Array.isArray(manifestData)
+        ? manifestData
+        : (Array.isArray(manifestData.files) ? manifestData.files : []);
+      const validFiles = list
+        .map(f => typeof f === "string" ? f : (f && f.file ? f.file : ""))
+        .filter(f => typeof f === "string" && f.trim().endsWith(".json") && f.trim() !== "manifest.json");
+      if (validFiles.length > 0) {
+        return { files: [...new Set(validFiles)], sourceLabel: "manifest.json" };
+      }
+    }
+  } catch (e) {}
+
+  return { files: [...FALLBACK_DATA_FILES], sourceLabel: FALLBACK_DATA_FILES.join(", ") };
+}
+
+function extractEntriesFromJson(data) {
+  if (Array.isArray(data)) return data;
+  if (data && Array.isArray(data.words)) return data.words;
+  if (data && Array.isArray(data.items)) return data.items;
+  if (data && Array.isArray(data.data)) return data.data;
+  return [];
+}
+
 async function init() {
   try {
-    const responses = await Promise.all(
-      DATA_FILES.map(async file => {
-        const res = await fetch(file);
-        if (!res.ok) throw new Error(`Không tải được ${file} (HTTP ${res.status})`);
-        return res.json();
+    const { files, sourceLabel } = await resolveDataFiles();
+    const results = await Promise.all(
+      files.map(async file => {
+        try {
+          const res = await fetch(`${file}?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) return [];
+          const json = await res.json();
+          return extractEntriesFromJson(json);
+        } catch (err) {
+          return [];
+        }
       })
     );
-    words = responses.flat().filter(Boolean);
-    document.getElementById("sourceInfo").textContent = `Nguồn: ${DATA_FILES.join(", ")}`;
+
+    const merged = results.flat().filter(item => item && typeof item === "object" && (item.hanzi || item.meaning));
+    const seen = new Set();
+    words = merged.filter(item => {
+      const key = `${String(item.hanzi || "").trim()}__${String(item.pinyin || "").trim()}__${String(item.meaning || "").trim()}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+
+    document.getElementById("sourceInfo").textContent = `Nguồn: ${sourceLabel} (${files.length} file)`;
     renderDict(true);
     setupPractice(false);
-    if (window.speechSynthesis) {
-      window.speechSynthesis.onvoiceschanged = () => {
-        const cnVoice = getChineseVoice();
+
+    if (synthesis) {
+      synthesis.onvoiceschanged = () => {
+        getChineseVoice();
       };
-      window.speechSynthesis.getVoices();
+      synthesis.getVoices();
     }
   } catch (err) {
     document.getElementById("results").innerHTML =
