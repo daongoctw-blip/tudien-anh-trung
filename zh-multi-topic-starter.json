@@ -1,0 +1,497 @@
+[
+  {
+    "hanzi": "聊天",
+    "pinyin": "liáo tiān",
+    "meaning": "trò chuyện, tán gẫu",
+    "example": "晚上我们一起喝茶聊天吧。",
+    "examplePinyin": "Wǎnshang wǒmen yìqǐ hē chá liáotiān ba.",
+    "exampleMeaning": "Tối nay chúng ta cùng uống trà trò chuyện nhé.",
+    "category": "chat"
+  },
+  {
+    "hanzi": "建议",
+    "pinyin": "jiàn yì",
+    "meaning": "đề xuất, lời khuyên",
+    "example": "关于这个问题，我有一个实用建议。",
+    "examplePinyin": "Guānyú zhège wèntí, wǒ yǒu yí gè shíyòng jiànyì.",
+    "exampleMeaning": "Về vấn đề này, tôi có một đề xuất thiết thực.",
+    "category": "chat"
+  },
+  {
+    "hanzi": "约定",
+    "pinyin": "yuē dìng",
+    "meaning": "hẹn ước, giao hẹn",
+    "example": "我们约好了明天早上八点在门口见面。",
+    "examplePinyin": "Wǒmen yuēhǎole míngtiān zǎoshang bā diǎn zài ménkǒu jiànmiàn.",
+    "exampleMeaning": "Chúng ta đã hẹn sáng mai 8 giờ gặp nhau ở cổng.",
+    "category": "chat"
+  },
+  {
+    "hanzi": "倾诉",
+    "pinyin": "qīng sù",
+    "meaning": "tâm sự, trút bầu tâm sự",
+    "example": "心情不好的时候，找朋友倾诉会轻松很多。",
+    "examplePinyin": "Xīnqíng bù hǎo de shíhou, zhǎo péngyou qīngsù huì qīngsōng hěn duō.",
+    "exampleMeaning": "Khi tâm trạng không tốt, tìm bạn bè tâm sự sẽ nhẹ nhõm hơn nhiều.",
+    "category": "chat"
+  },
+  {
+    "hanzi": "夸奖",
+    "pinyin": "kuā jiang",
+    "meaning": "khen ngợi",
+    "example": "老师夸奖他最近进步非常快。",
+    "examplePinyin": "Lǎoshī kuājiang tā zuìjìn jìnbù fēicháng kuài.",
+    "exampleMeaning": "Thầy giáo khen ngợi anh ấy dạo này tiến bộ rất nhanh.",
+    "category": "chat"
+  },
+  {
+    "hanzi": "倾听",
+    "pinyin": "qīng tīng",
+    "meaning": "lắng nghe",
+    "example": "好的沟通从认真倾听开始。",
+    "examplePinyin": "Hǎo de gōutōng cóng rènzhēn qīngtīng kāishǐ.",
+    "exampleMeaning": "Giao tiếp tốt bắt đầu từ việc lắng nghe nghiêm túc.",
+    "category": "chat"
+  },
+  {
+    "hanzi": "汇报",
+    "pinyin": "huì bào",
+    "meaning": "báo cáo",
+    "example": "下午两点我要向经理汇报本周进展。",
+    "examplePinyin": "Xiàwǔ liǎng diǎn wǒ yào xiàng jīnglǐ huìbào běnzhōu jìnzhǎn.",
+    "exampleMeaning": "2 giờ chiều tôi phải báo cáo tiến độ tuần này với quản lý.",
+    "category": "work"
+  },
+  {
+    "hanzi": "审批",
+    "pinyin": "shěn pī",
+    "meaning": "phê duyệt, xét duyệt",
+    "example": "这份采购申请还在等待部门审批。",
+    "examplePinyin": "Zhè fèn cǎigòu shēnqǐng hái zài děngdài bùmén shěnpī.",
+    "exampleMeaning": "Đơn đề nghị mua sắm này vẫn đang chờ bộ phận phê duyệt.",
+    "category": "work"
+  },
+  {
+    "hanzi": "预算",
+    "pinyin": "yù suàn",
+    "meaning": "ngân sách",
+    "example": "今年项目的预算已经基本确定了。",
+    "examplePinyin": "Jīnnián xiàngmù de yùsuàn yǐjīng jīběn quèdìngle.",
+    "exampleMeaning": "Ngân sách dự án năm nay về cơ bản đã được xác định.",
+    "category": "work"
+  },
+  {
+    "hanzi": "指标",
+    "pinyin": "zhǐ biāo",
+    "meaning": "chỉ tiêu, chỉ số",
+    "example": "这个季度的质量指标必须达标。",
+    "examplePinyin": "Zhège jìdù de zhìliàng zhǐbiāo bìxū dábiāo.",
+    "exampleMeaning": "Chỉ tiêu chất lượng quý này bắt buộc phải đạt chuẩn.",
+    "category": "work"
+  },
+  {
+    "hanzi": "流程",
+    "pinyin": "liú chéng",
+    "meaning": "quy trình",
+    "example": "请严格按照标准流程进行操作。",
+    "examplePinyin": "Qǐng yángé ànzhào biāozhǔn liúchéng jìnxíng cāozuò.",
+    "exampleMeaning": "Vui lòng thao tác nghiêm ngặt theo quy trình chuẩn.",
+    "category": "work"
+  },
+  {
+    "hanzi": "交接",
+    "pinyin": "jiāo jiē",
+    "meaning": "bàn giao",
+    "example": "离职前要把手头的工作交接清楚。",
+    "examplePinyin": "Lízhí qián yào bǎ shǒutóu de gōngzuò jiāojiē qīngchu.",
+    "exampleMeaning": "Trước khi nghỉ việc phải bàn giao rõ ràng công việc đang làm.",
+    "category": "work"
+  },
+  {
+    "hanzi": "协作",
+    "pinyin": "xié zuò",
+    "meaning": "phối hợp, cộng tác",
+    "example": "跨部门协作能提高整体工作效率。",
+    "examplePinyin": "Kuà bùmén xiézuò néng tígāo zhěngtǐ gōngzuò xiàolǜ.",
+    "exampleMeaning": "Phối hợp liên phòng ban giúp nâng cao hiệu quả làm việc tổng thể.",
+    "category": "work"
+  },
+  {
+    "hanzi": "复盘",
+    "pinyin": "fù pán",
+    "meaning": "tổng kết, rà soát lại",
+    "example": "每次活动结束后团队都会做一次复盘。",
+    "examplePinyin": "Měi cì huódòng jiéshù hòu tuánduì dōu huì zuò yí cì fùpán.",
+    "exampleMeaning": "Sau mỗi hoạt động, đội nhóm đều làm một buổi tổng kết rà soát.",
+    "category": "work"
+  },
+  {
+    "hanzi": "合规",
+    "pinyin": "hé guī",
+    "meaning": "tuân thủ quy định",
+    "example": "所有材料都必须符合环保和合规要求。",
+    "examplePinyin": "Suǒyǒu cáiliào dōu bìxū fúhé huánbǎo hé héguī yāoqiú.",
+    "exampleMeaning": "Mọi nguyên vật liệu đều phải đáp ứng yêu cầu bảo vệ môi trường và tuân thủ quy định.",
+    "category": "work"
+  },
+  {
+    "hanzi": "考勤",
+    "pinyin": "kǎo qín",
+    "meaning": "chấm công",
+    "example": "公司采用刷卡系统记录员工考勤。",
+    "examplePinyin": "Gōngsī cǎiyòng shuākǎ xìtǒng jìlù yuángōng kǎoqín.",
+    "exampleMeaning": "Công ty dùng hệ thống quẹt thẻ để ghi nhận chấm công nhân viên.",
+    "category": "work"
+  },
+  {
+    "hanzi": "调味",
+    "pinyin": "tiáo wèi",
+    "meaning": "nêm nếm gia vị",
+    "example": "炒菜快出锅时再调味会更香。",
+    "examplePinyin": "Chǎocài kuài chūguō shí zài tiáowèi huì gèng xiāng.",
+    "exampleMeaning": "Khi món xào sắp bắc ra mới nêm gia vị sẽ thơm hơn.",
+    "category": "eating"
+  },
+  {
+    "hanzi": "新鲜",
+    "pinyin": "xīn xiān",
+    "meaning": "tươi ngon, tươi mới",
+    "example": "早市的蔬菜和海鲜都很新鲜。",
+    "examplePinyin": "Zǎoshì de shūcài hé hǎixiān dōu hěn xīnxiān.",
+    "exampleMeaning": "Rau củ và hải sản ở chợ sáng đều rất tươi ngon.",
+    "category": "eating"
+  },
+  {
+    "hanzi": "火候",
+    "pinyin": "huǒ hou",
+    "meaning": "độ lửa, căn lửa",
+    "example": "炖肉最讲究火候，小火慢炖才入味。",
+    "examplePinyin": "Dùnròu zuì jiǎngjiu huǒhou, xiǎohuǒ màn dùn cái rùwèi.",
+    "exampleMeaning": "Hầm thịt quan trọng nhất là căn lửa, ninh lửa nhỏ mới ngấm vị.",
+    "category": "eating"
+  },
+  {
+    "hanzi": "食材",
+    "pinyin": "shí cái",
+    "meaning": "nguyên liệu nấu ăn",
+    "example": "做这道菜需要准备新鲜的食材。",
+    "examplePinyin": "Zuò zhè dào cài xūyào zhǔnbèi xīnxiān de shícái.",
+    "exampleMeaning": "Làm món này cần chuẩn bị nguyên liệu tươi mới.",
+    "category": "eating"
+  },
+  {
+    "hanzi": "口感",
+    "pinyin": "kǒu gǎn",
+    "meaning": "hương vị cảm nhận khi ăn, độ giòn/mềm",
+    "example": "这款点心甜而不腻，口感很好。",
+    "examplePinyin": "Zhè kuǎn diǎnxīn tián ér bú nì, kǒugǎn hěn hǎo.",
+    "exampleMeaning": "Món bánh này ngọt mà không ngấy, độ ngon khi ăn rất tốt.",
+    "category": "eating"
+  },
+  {
+    "hanzi": "发酵",
+    "pinyin": "fā jiào",
+    "meaning": "lên men",
+    "example": "面团发酵好以后体积会明显变大。",
+    "examplePinyin": "Miàntuán fājiào hǎo yǐhòu tǐjī huì míngxiǎn biàndà.",
+    "exampleMeaning": "Sau khi bột lên men xong, thể tích sẽ to lên rõ rệt.",
+    "category": "eating"
+  },
+  {
+    "hanzi": "品尝",
+    "pinyin": "pǐn cháng",
+    "meaning": "nếm thử, thưởng thức",
+    "example": "欢迎大家品尝今天刚做好的特色菜。",
+    "examplePinyin": "Huānyíng dàjiā pǐncháng jīntiān gāng zuòhǎo de tèsè cài.",
+    "exampleMeaning": "Hoan nghênh mọi người nếm thử món đặc sản vừa làm xong hôm nay.",
+    "category": "eating"
+  },
+  {
+    "hanzi": "折扣",
+    "pinyin": "zhé kòu",
+    "meaning": "chiết khấu, giảm giá",
+    "example": "周末商场全场都有折扣活动。",
+    "examplePinyin": "Zhōumò shāngchǎng quánchǎng dōu yǒu zhékòu huódòng.",
+    "exampleMeaning": "Cuối tuần trung tâm thương mại toàn bộ đều có chương trình giảm giá.",
+    "category": "shopping"
+  },
+  {
+    "hanzi": "发票",
+    "pinyin": "fā piào",
+    "meaning": "hóa đơn",
+    "example": "付款后记得向收银员索要发票。",
+    "examplePinyin": "Fùkuǎn hòu jìdé xiàng shōuyínyuán suǒyào fāpiào.",
+    "exampleMeaning": "Sau khi thanh toán nhớ xin hóa đơn từ nhân viên thu ngân.",
+    "category": "shopping"
+  },
+  {
+    "hanzi": "性价比",
+    "pinyin": "xìng jià bǐ",
+    "meaning": "hiệu năng trên giá thành, đáng tiền",
+    "example": "这款工具价格合理，性价比很高。",
+    "examplePinyin": "Zhè kuǎn gōngjù jiàgé hélǐ, xìngjiàbǐ hěn gāo.",
+    "exampleMeaning": "Dụng cụ này giá hợp lý, độ đáng tiền rất cao.",
+    "category": "shopping"
+  },
+  {
+    "hanzi": "库存",
+    "pinyin": "kù cún",
+    "meaning": "tồn kho",
+    "example": "仓库里的库存已经不多了，需要及时补货。",
+    "examplePinyin": "Cāngkù lǐ de kùcún yǐjīng bù duōle, xūyào jíshí bǔhuò.",
+    "exampleMeaning": "Hàng tồn kho trong kho không còn nhiều, cần nhập thêm kịp thời.",
+    "category": "shopping"
+  },
+  {
+    "hanzi": "包邮",
+    "pinyin": "bāo yóu",
+    "meaning": "miễn phí vận chuyển",
+    "example": "本店满一百元包邮，全国派送。",
+    "examplePinyin": "Běndiàn mǎn yìbǎi yuán bāoyóu, quánguó pàisòng.",
+    "exampleMeaning": "Shop miễn phí vận chuyển cho đơn từ 100 tệ, giao toàn quốc.",
+    "category": "shopping"
+  },
+  {
+    "hanzi": "备份",
+    "pinyin": "bèi fèn",
+    "meaning": "sao lưu",
+    "example": "重要文件一定要定期做备份。",
+    "examplePinyin": "Zhòngyào wénjiàn yídìng yào dìngqī zuò bèifèn.",
+    "exampleMeaning": "Tài liệu quan trọng nhất định phải sao lưu định kỳ.",
+    "category": "tech"
+  },
+  {
+    "hanzi": "更新",
+    "pinyin": "gēng xīn",
+    "meaning": "cập nhật",
+    "example": "系统提示有新版本，建议尽快更新。",
+    "examplePinyin": "Xìtǒng tíshì yǒu xīn bǎnběn, jiànyì jǐnkuài gēngxīn.",
+    "exampleMeaning": "Hệ thống báo có phiên bản mới, nên cập nhật sớm.",
+    "category": "tech"
+  },
+  {
+    "hanzi": "调试",
+    "pinyin": "tiáo shì",
+    "meaning": "gỡ lỗi, hiệu chỉnh",
+    "example": "程序写完后还要经过反复调试。",
+    "examplePinyin": "Chéngxù xiěwán hòu hái yào jīngguò fǎnfù tiáoshì.",
+    "exampleMeaning": "Viết xong chương trình vẫn phải qua hiệu chỉnh lặp đi lặp lại.",
+    "category": "tech"
+  },
+  {
+    "hanzi": "离线",
+    "pinyin": "lí xiàn",
+    "meaning": "ngoại tuyến, offline",
+    "example": "这个工具支持离线使用，没有网络也能运行。",
+    "examplePinyin": "Zhège gōngjù zhīchí líxiàn shǐyòng, méiyǒu wǎngluò yě néng yùnxíng.",
+    "exampleMeaning": "Công cụ này hỗ trợ dùng ngoại tuyến, không có mạng vẫn chạy được.",
+    "category": "tech"
+  },
+  {
+    "hanzi": "兼容",
+    "pinyin": "jiān róng",
+    "meaning": "tương thích",
+    "example": "新软件需要兼容旧版本的文档格式。",
+    "examplePinyin": "Xīn ruǎnjiàn xūyào jiānróng jiù bǎnběn de wéndàng géshì.",
+    "exampleMeaning": "Phần mềm mới cần tương thích với định dạng tài liệu phiên bản cũ.",
+    "category": "tech"
+  },
+  {
+    "hanzi": "传感器",
+    "pinyin": "chuán gǎn qì",
+    "meaning": "cảm biến",
+    "example": "设备内置了温度和湿度传感器。",
+    "examplePinyin": "Shèbèi nèizhìle wēndù hé shīdù chuángǎnqì.",
+    "exampleMeaning": "Thiết bị có tích hợp cảm biến nhiệt độ và độ ẩm.",
+    "category": "tech"
+  },
+  {
+    "hanzi": "路线",
+    "pinyin": "lù xiàn",
+    "meaning": "tuyến đường",
+    "example": "导航已经规划出最快的一条路线。",
+    "examplePinyin": "Dǎoháng yǐjīng guīhuà chū zuì kuài de yì tiáo lùxiàn.",
+    "exampleMeaning": "Điều hướng đã vạch ra một tuyến đường nhanh nhất.",
+    "category": "travel"
+  },
+  {
+    "hanzi": "证件",
+    "pinyin": "zhèng jiàn",
+    "meaning": "giấy tờ tùy thân",
+    "example": "出门办事别忘了带齐相关证件。",
+    "examplePinyin": "Chūmén bànshì bié wàngle dàiqí xiāngguān zhèngjiàn.",
+    "exampleMeaning": "Ra ngoài làm việc đừng quên mang đủ giấy tờ liên quan.",
+    "category": "travel"
+  },
+  {
+    "hanzi": "恢复",
+    "pinyin": "huī fù",
+    "meaning": "hồi phục",
+    "example": "充分休息有助于身体尽快恢复。",
+    "examplePinyin": "Chōngfèn xiūxi yǒuzhùyú shēntǐ jǐnkuài huīfù.",
+    "exampleMeaning": "Nghỉ ngơi đầy đủ giúp cơ thể hồi phục nhanh nhất có thể.",
+    "category": "health"
+  },
+  {
+    "hanzi": "预防",
+    "pinyin": "yù fáng",
+    "meaning": "phòng ngừa",
+    "example": "勤洗手是预防传染病的好习惯。",
+    "examplePinyin": "Qín xǐshǒu shì yùfáng chuánrǎnbìng de hǎo xíguàn.",
+    "exampleMeaning": "Rửa tay thường xuyên là thói quen tốt để phòng ngừa bệnh truyền nhiễm.",
+    "category": "health"
+  },
+  {
+    "hanzi": "过敏",
+    "pinyin": "guò mǐn",
+    "meaning": "dị ứng",
+    "example": "他对海鲜有点过敏，吃之前要小心。",
+    "examplePinyin": "Tā duì hǎixiān yǒudiǎn guòmǐn, chī zhīqián yào xiǎoxīn.",
+    "exampleMeaning": "Anh ấy hơi bị dị ứng hải sản, trước khi ăn phải cẩn thận.",
+    "category": "health"
+  },
+  {
+    "hanzi": "睡眠",
+    "pinyin": "shuì mián",
+    "meaning": "giấc ngủ",
+    "example": "保证充足的睡眠对白天精力很重要。",
+    "examplePinyin": "Bǎozhèng chōngzú de shuìmián duì báitiān jīnglì hěn zhòngyào.",
+    "exampleMeaning": "Đảm bảo giấc ngủ đầy đủ rất quan trọng cho sức lực ban ngày.",
+    "category": "health"
+  },
+  {
+    "hanzi": "收益",
+    "pinyin": "shōu yì",
+    "meaning": "lợi nhuận, thu nhập đầu tư",
+    "example": "投资前要评估风险和预期收益。",
+    "examplePinyin": "Tóuzī qián yào pínggū fēngxiǎn hé yùqī shōuyì.",
+    "exampleMeaning": "Trước khi đầu tư cần đánh giá rủi ro và lợi nhuận kỳ vọng.",
+    "category": "finance"
+  },
+  {
+    "hanzi": "通胀",
+    "pinyin": "tōng zhàng",
+    "meaning": "lạm phát",
+    "example": "合理配置资产有助于对抗通胀。",
+    "examplePinyin": "Hélǐ pèizhì zīchǎn yǒuzhùyú duìkàng tōngzhàng.",
+    "exampleMeaning": "Phân bổ tài sản hợp lý giúp chống lại lạm phát.",
+    "category": "finance"
+  },
+  {
+    "hanzi": "账户",
+    "pinyin": "zhàng hù",
+    "meaning": "tài khoản",
+    "example": "请核对你的账户余额和交易明细。",
+    "examplePinyin": "Qǐng héduì nǐ de zhànghù yú'é hé jiāoyì míngxì.",
+    "exampleMeaning": "Vui lòng kiểm tra số dư tài khoản và chi tiết giao dịch của bạn.",
+    "category": "finance"
+  },
+  {
+    "hanzi": "账单",
+    "pinyin": "zhàng dān",
+    "meaning": "hóa đơn thanh toán, bảng kê",
+    "example": "每月十号前记得核对信用卡账单。",
+    "examplePinyin": "Měi yuè shí hào qián jìdé héduì xìnyòngkǎ zhàngdān.",
+    "exampleMeaning": "Nhớ đối chiếu bảng kê thẻ tín dụng trước mùng 10 hàng tháng.",
+    "category": "finance"
+  },
+  {
+    "hanzi": "复习",
+    "pinyin": "fù xí",
+    "meaning": "ôn tập",
+    "example": "考前认真复习笔记能加深记忆。",
+    "examplePinyin": "Kǎoqián rènzhēn fùxí bǐjì néng jiāshēn jìyì.",
+    "exampleMeaning": "Ôn tập kỹ ghi chép trước kỳ thi giúp ghi nhớ sâu hơn.",
+    "category": "study"
+  },
+  {
+    "hanzi": "总结",
+    "pinyin": "zǒng jié",
+    "meaning": "tổng kết, tóm tắt",
+    "example": "学完每一章后最好自己做个总结。",
+    "examplePinyin": "Xuéwán měi yì zhāng hòu zuìhǎo zìjǐ zuò gè zǒngjié.",
+    "exampleMeaning": "Học xong mỗi chương tốt nhất tự làm một bản tổng kết.",
+    "category": "study"
+  },
+  {
+    "hanzi": "发音",
+    "pinyin": "fā yīn",
+    "meaning": "phát âm",
+    "example": "多跟读录音有助于纠正发音。",
+    "examplePinyin": "Duō gēndú lùyīn yǒuzhùyú jiūzhèng fāyīn.",
+    "exampleMeaning": "Nghe và đọc theo file ghi âm nhiều giúp chỉnh phát âm.",
+    "category": "study"
+  },
+  {
+    "hanzi": "词汇",
+    "pinyin": "cí huì",
+    "meaning": "từ vựng",
+    "example": "阅读短文是积累词汇的有效方法。",
+    "examplePinyin": "Yuèdú duǎnwén shì jīlěi cíhuì de yǒuxiào fāngfǎ.",
+    "exampleMeaning": "Đọc đoạn văn ngắn là cách hiệu quả để tích lũy từ vựng.",
+    "category": "study"
+  },
+  {
+    "hanzi": "收纳",
+    "pinyin": "shōu nà",
+    "meaning": "cất gọn, lưu trữ ngăn nắp",
+    "example": "合理收纳能让小户型看起来更宽敞。",
+    "examplePinyin": "Hélǐ shōunà néng ràng xiǎo hùxíng kànqǐlái gèng kuānchǎng.",
+    "exampleMeaning": "Cất trữ ngăn nắp hợp lý giúp nhà nhỏ trông rộng rãi hơn.",
+    "category": "home"
+  },
+  {
+    "hanzi": "维修",
+    "pinyin": "wéi xiū",
+    "meaning": "sửa chữa, bảo trì",
+    "example": "家里的水龙头漏水，需要找人维修。",
+    "examplePinyin": "Jiālǐ de shuǐlóngtóu lòushuǐ, xūyào zhǎo rén wéixiū.",
+    "exampleMeaning": "Vòi nước trong nhà bị rò rỉ, cần tìm người sửa chữa.",
+    "category": "home"
+  },
+  {
+    "hanzi": "通风",
+    "pinyin": "tōng fēng",
+    "meaning": "thông gió",
+    "example": "每天开窗通风半小时有利于空气流通。",
+    "examplePinyin": "Měi tiān kāichuāng tōngfēng bàn xiǎoshí yǒulìyú kōngqì liútōng.",
+    "exampleMeaning": "Mở cửa sổ thông gió nửa tiếng mỗi ngày có lợi cho lưu thông không khí.",
+    "category": "home"
+  },
+  {
+    "hanzi": "种植",
+    "pinyin": "zhòng zhí",
+    "meaning": "trồng trọt, gieo trồng",
+    "example": "院子里适合种植一些耐热的蔬菜。",
+    "examplePinyin": "Yuànzi lǐ shìhé zhòngzhí yìxiē nàirè de shūcài.",
+    "exampleMeaning": "Trong sân thích hợp trồng một số loại rau chịu nhiệt.",
+    "category": "nature"
+  },
+  {
+    "hanzi": "灌溉",
+    "pinyin": "guàn gài",
+    "meaning": "tưới tiêu, dẫn nước tưới",
+    "example": "干旱季节要注意农作物的灌溉。",
+    "examplePinyin": "Gānhàn jìjié yào zhùyì nóngzuòwù de guàngài.",
+    "exampleMeaning": "Mùa hạn hán cần chú ý tưới tiêu cho cây trồng.",
+    "category": "nature"
+  },
+  {
+    "hanzi": "气候",
+    "pinyin": "qì hòu",
+    "meaning": "khí hậu",
+    "example": "这里的气候温和，非常适合农作物生长。",
+    "examplePinyin": "Zhèlǐ de qìhòu wēnhé, fēicháng shìhé nóngzuòwù shēngzhǎng.",
+    "exampleMeaning": "Khí hậu ở đây ôn hòa, rất thích hợp cho cây trồng phát triển.",
+    "category": "nature"
+  },
+  {
+    "hanzi": "收获",
+    "pinyin": "shōu huò",
+    "meaning": "thu hoạch",
+    "example": "经过几个月照料，终于迎来了收获的季节。",
+    "examplePinyin": "Jīngguò jǐ gè yuè zhàoliào, zhōngyú yíngláile shōuhuò de jìjié.",
+    "exampleMeaning": "Sau vài tháng chăm sóc, cuối cùng cũng đón mùa thu hoạch.",
+    "category": "nature"
+  }
+]
